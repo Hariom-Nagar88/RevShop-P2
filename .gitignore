@@ -1,0 +1,13 @@
+# Angular
+**/node_modules
+**/dist
+
+# Spring Boot
+Backend/target
+
+# IDE
+.vscode
+.idea
+
+# Logs
+*.log

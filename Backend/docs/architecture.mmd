@@ -1,0 +1,33 @@
+graph TB
+    subgraph Frontend["Angular Frontend (Port 4200)"]
+        NG[Angular App]
+        MAT[Angular Material UI]
+        GUARD[Route Guards]
+        INTER[JWT Interceptor]
+    end
+
+    subgraph Backend["Spring Boot Backend (Port 8080)"]
+        SEC[Security Filter - JWT]
+        CTRL[Controllers Layer]
+        SVC[Service Layer]
+        REPO[Repository Layer - JPA]
+    end
+
+    subgraph Database["MySQL Database"]
+        DB[(revshop_db)]
+    end
+
+    subgraph Storage["File Storage"]
+        FS[./uploads/]
+    end
+
+    Browser --> NG
+    NG --> GUARD
+    NG --> INTER
+    INTER -->|"Bearer JWT"| SEC
+    SEC --> CTRL
+    CTRL --> SVC
+    SVC --> REPO
+    REPO --> DB
+    CTRL -->|Image Upload| FS
+    FS -->|Static Serve| Browser
